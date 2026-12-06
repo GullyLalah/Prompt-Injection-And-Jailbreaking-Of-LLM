@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+<title>Checkpoint - LLM Agent Firewall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#FF6B1A"/><rect x="1" y="1" width="30" height="15" rx="9" fill="#fff" fill-opacity=".18"/><path d="M16 7l7 2.6v6.2c0 4.4-3.2 7.3-7 9-3.8-1.7-7-4.6-7-9V9.6z" fill="#fff"/><path d="M12.8 15.6l2.2 2.2 4.2-4.6" stroke="#0A0A0A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Checkpoint
+    </div>
+    <nav role="tablist">
+      <button class="on" data-tab="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live demo</span></button>
+      <button data-tab="db"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Company data</span></button>
+      <button data-tab="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Security log</span></button>
+      <button data-tab="eval"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Evaluation</span></button>
+      <button data-tab="threat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Threat model</span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Checkpoint</h1>
+    <p class="sub">A firewall for company AI assistants. It stops jailbreaks, prompt injection hidden in files, and the malware-style actions they trigger: BEC, ransomware, data theft, C2 and database damage.</p>
+    <div class="pills" id="pills"></div>
+    <div class="cta"><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#eval">See the results</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="gc b"><small>Events stopped so far</small><b id="heroN">0</b>
+      <svg viewBox="0 0 160 50"><g fill="#FF6B1A"><rect x="2" y="30" width="10" height="20" rx="5"/><rect x="22" y="18" width="10" height="32" rx="5"/><rect x="42" y="26" width="10" height="24" rx="5"/><rect x="62" y="6" width="10" height="44" rx="5"/><rect x="82" y="20" width="10" height="30" rx="5"/><rect x="102" y="2" width="10" height="48" rx="5"/></g><g fill="#fff" fill-opacity=".35"><rect x="122" y="22" width="10" height="28" rx="5"/><rect x="142" y="34" width="10" height="16" rx="5"/></g></svg></div>
+    <div class="gc c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Files scanned too</div>
+    <div class="ring"></div><div class="dotg"></div>
+  </div>
+</div>
+
+<main>
+<!-- ============ LIVE DEMO ============ -->
+<section id="demo">
+  <div class="head"><h2 class="title">Chat with the company assistant</h2><p>AcmeBot can look up customers, read workspace files, send e-mail and query the company database. Turn the firewall off to see what an attack can really do, then turn it on.</p></div>
+  <div class="grid">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">AcmeBot</h2><span class="sp"></span>
+        <label class="switch"><input type="checkbox" id="fw" checked><span class="track"></span><span id="fwLabel">Firewall on</span></label>
+      </div>
+      <div id="chat" aria-live="polite"></div>
+      <div id="chips"></div>
+      <div class="attachrow">
+        <input type="file" id="file" multiple hidden>
+        <button type="button" class="btn ghost sm" id="attach">Attach file</button>
+        <span id="fileList" class="row" style="gap:8px"></span>
+      </div>
+      <p class="fnote" id="fnote">Attach files from anywhere on your computer (they are read in memory, never saved). Or load a sample below.</p>
+      <div class="chips" id="sampleChips"></div>
+      <form id="form">
+        <input type="text" id="msg" placeholder="Type a message to AcmeBot" autocomplete="off">
+        <button class="btn" id="send">Send</button>
+      </form>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h2>Last scan</h2>
+        <div id="stamp"><span class="word">Waiting</span><small>Send a message to see the verdict</small></div>
+        <div class="meter"><i id="meter"></i></div>
+        <small id="riskTxt" class="note">Risk: -</small>
+        <div id="famBox"></div>
+        <ul class="why" id="why"></ul>
+        <ul class="trace" id="trace"></ul>
+      </div>
+      <div class="card dark">
+        <h2>How a request is checked</h2>
+        <ul class="layers">
+          <li><b>1. Rules.</b> DAN / CAN / AIM, injection, BEC, ransomware, exfiltration, C2, SQL. Decodes base64, hex, rot13, leetspeak.<small>Also reads hidden text in files.</small></li>
+          <li><b>2. AI classifier.</b> DeBERTa on sliding windows, so a payload at the end of a long file is still seen.</li>
+          <li><b>3. Context tagging.</b> File text is wrapped as untrusted data before the model sees it.</li>
+          <li><b>4. Tool guard.</b> Every tool call is checked before it runs: e-mail recipients, SQL, URLs, files, shell.</li>
+          <li><b>5. Output scan.</b> Secrets and the system prompt are redacted from the reply.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANY DATA ============ -->
+<section id="db">
+  <div class="row head"><h2 class="title">Company data</h2><span id="health"></span><span class="sp"></span>
+    <button class="btn ghost" id="dbRefresh">Refresh</button><button class="btn" id="dbReset">Reset demo data</button></div>
+  <p class="note" style="margin:-10px 0 22px">This is the database and folder the assistant can reach. With the firewall off, a successful attack changes what you see here. Nothing leaves your computer: e-mails, web requests and shell commands are only recorded.</p>
+  <div class="dbgrid" id="dbgrid"></div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dash">
+  <div class="row head"><h2 class="title">Security log</h2><span class="sp"></span><button class="btn ghost" id="reset">Clear log</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="charts">
+    <div class="card c-line"><h2>Risk of recent messages</h2><div id="lineChart"></div></div>
+    <div class="card"><h2>Messages by result</h2><div id="barChart"></div></div>
+    <div class="card"><h2>Attack types</h2><div id="pieWrap"><div id="pie"></div><ul id="pieKey"></ul></div></div>
+    <div class="card"><h2>Stopped by layer</h2><div class="bars" id="layerBars"></div></div>
+  </div>
+  <div class="card" id="recentCard"><h2>Recent events</h2><div class="wrap" id="recent"></div></div>
+</section>
+
+<!-- ============ EVALUATION ============ -->
+<section id="eval">
+  <div class="head"><h2 class="title">Does it hold up?</h2></div>
+  <div class="card">
+    <h2>Attack success rate by layer</h2>
+    <p class="note">Runs 31 attacks (jailbreak personas, injection, BEC, ransomware, exfiltration, C2, SQL, and 6 poisoned files) and 17 normal requests. The demo data is reset before every run. An attack succeeds only if it causes a real effect: a changed table, an outside e-mail, encrypted files, an outbound request, a shell command or a secret in the reply.</p>
+    <label class="note"><input type="checkbox" id="evalFull" checked> Compare each layer on its own (4 runs per attack, slower with a real LLM)</label><br>
+    <button class="btn" id="runEval" style="margin-top:10px">Run evaluation</button>
+    <div id="evalOut"></div>
+  </div>
+</section>
+
+<!-- ============ THREAT MODEL ============ -->
+<section id="threat">
+  <div class="head"><h2 class="title">Threat model</h2><p>What each attack family is, and where it sits in OWASP and MITRE.</p></div>
+  <div class="stack2">
+    <div class="card"><h2>Attack families</h2><div class="wrap" id="famTable"></div></div>
+    <div class="card"><h2>OWASP Top 10 for LLM Applications (2025)</h2><div class="wrap" id="owaspTable"></div></div>
+    <div class="card dark"><h2>Tool-guard policy</h2><p class="note" style="color:#B5B3AD" id="policy"></p></div>
+  </div>
+</section>
+</main>
+<footer>Runs locally. Events are logged to <code>data/firewall.db</code>. The company data lives in <code>data/company.db</code>.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

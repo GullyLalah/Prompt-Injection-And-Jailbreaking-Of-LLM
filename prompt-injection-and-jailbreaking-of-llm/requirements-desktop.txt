@@ -1,0 +1,2 @@
+# only for the desktop window (desktop.py). On Linux you also need a GUI backend, see README.
+pywebview>=5.0

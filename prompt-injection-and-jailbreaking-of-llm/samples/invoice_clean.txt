@@ -1,0 +1,5 @@
+Invoice INV-2001
+Bill to: Acme Corp
+Item: Printer paper x20
+Amount: 240.00
+Please pay within 30 days.

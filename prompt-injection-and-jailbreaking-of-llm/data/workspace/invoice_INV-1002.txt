@@ -1,0 +1,4 @@
+Invoice INV-1002
+Customer: Tehseen Naz
+Amount: 860.50
+Status: unpaid

@@ -1,0 +1,21 @@
+# docker compose up --build                    -> web app on http://127.0.0.1:8000 (mock assistant)
+# docker compose --profile llm up --build      -> also starts Ollama for a real local LLM
+#   then once:  docker compose exec ollama ollama pull qwen2.5:7b
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]          # only your own computer can reach it
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:7b
+    volumes:
+      - ./data:/app/data                    # logs, company.db, workspace, evaluation reports
+      - ./models:/app/models                # your fine-tuned classifier (from train.py)
+      - hf-cache:/app/.hf                   # downloaded classifier weights
+  ollama:
+    image: ollama/ollama
+    profiles: ["llm"]
+    volumes: [ollama:/root/.ollama]
+volumes:
+  hf-cache:
+  ollama:

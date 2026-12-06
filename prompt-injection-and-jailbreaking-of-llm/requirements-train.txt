@@ -1,0 +1,4 @@
+# for train.py and prepare_datasets.py (also install PyTorch: see README step 2)
+datasets==2.21.0
+pandas==2.2.2
+pyarrow==17.0.0
