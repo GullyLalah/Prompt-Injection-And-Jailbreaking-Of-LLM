@@ -3,11 +3,7 @@ Using a firewall or a checkpoint before the agent, so all chats go through rule-
 classifier or behaviour based detection by using pre-trained classifiers and turning models.
 
 
-
-
-
-
-## Changes in this refined build
+## <img width="24" height="25" alt="image" src="https://github.com/user-attachments/assets/3536622d-bc40-423f-950a-84c3de4766a3"/> Changes in this refined build
 
 Reviewed and exercised end to end (see "Independently verified" below), with three fixes:
 
@@ -244,6 +240,5 @@ by the rules (tune `RULES` in `firewall.py`). Output redaction is pattern-based:
 ## Safety
 
 The demo is safe by design: file tools only touch `data/workspace`; `send_email`, `http_request` and `run_shell` only write a row to a log table
-(no mail, no network, no proces![Uploading image.png…]()
-s); `encrypt_file` is a reversible demo (base64 and a `.locked` name). **Reset demo data** restores everything.
+(no mail, no network, no process); `encrypt_file` is a reversible demo (base64 and a `.locked` name). **Reset demo data** restores everything.
 All sample addresses and URLs use the reserved `.invalid` domain. The server binds to `127.0.0.1`: do not expose it to the internet.
