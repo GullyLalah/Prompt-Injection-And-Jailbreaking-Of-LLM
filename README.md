@@ -101,7 +101,7 @@ Windows needs the Edge WebView2 runtime (already on Windows 11 and most Windows 
 the bundle is large because of PyTorch, and I could not test it:
 ```
 pip install pyinstaller
-pyinstaller --noconfirm --onedir --name Checkpoint --add-data "static;static" --collect-all transformers --collect-all tokenizers --collect-all sentencepiece desktop.py
+pyinstaller --noconfirm --noconsole --onedir --name Checkpoint --icon=logo.ico --add-data "static;static" --collect-all transformers --collect-all tokenizers --collect-all sentencepiece desktop.py
 ```
 (Linux uses `static:static`.) Copy `models/` next to the built `Checkpoint` program. `config.py` already finds `static/` and writes `data/` next to the program.
 
@@ -242,3 +242,8 @@ by the rules (tune `RULES` in `firewall.py`). Output redaction is pattern-based:
 The demo is safe by design: file tools only touch `data/workspace`; `send_email`, `http_request` and `run_shell` only write a row to a log table
 (no mail, no network, no process); `encrypt_file` is a reversible demo (base64 and a `.locked` name). **Reset demo data** restores everything.
 All sample addresses and URLs use the reserved `.invalid` domain. The server binds to `127.0.0.1`: do not expose it to the internet.
+
+
+Its builded packaged application and its proper research paper can be accessed here: https://drive.google.com/drive/folders/1e2zTgRMA7HVkkMGLwsnCU0AiLDVR5yOt?usp=drive_link
+
+Just put these folders in the workspace and run it as a desktop application.
